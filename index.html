@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Sales workshops and tools that help founders stop being their company's only salesperson.">
+<title>Pipeline & Co. Website</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a founder-facing B2B landing page, confident and plain
+   IDEA a Swiss railway timetable: the sales pipeline as a line with stations you pass every week
+   PICTURE one thick black route with five red stations, deals as dots thinning toward "Client"
+   COLOUR white ground, black ink, signal red for action, one grey; night is near-black
+   TYPE Archivo wide 800 for display, Archivo for text
+   LAYOUT laptop: headline left, CTA block right, route full width beneath. phone: headline, route, CTA */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f3f3f3);--red:#e4002b;--grey:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f4f4f4,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,60px);max-width:17ch}
+h2{font-size:clamp(28px,3.4vw,42px);max-width:22ch}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 14px;max-width:62ch}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--red);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:#c30025}.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.fud{color:var(--grey);font-size:14px;margin-top:10px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:4px solid var(--ink);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-stretch:112%;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.logo b{color:var(--red)}
+nav .tel{font-size:15px;white-space:nowrap}
+nav .btn{min-height:44px;font-size:15px;padding:0 16px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 56px;align-items:end}
+.tag{font-size:15px;font-weight:600;margin-bottom:18px}
+.tag span{background:var(--red);color:#fff;padding:2px 8px;margin-right:8px}
+.sub{font-size:18px;margin:0 0 22px}
+.fig{position:relative;height:clamp(240px,28vw,330px);margin-top:44px;border-top:4px solid var(--ink)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.caption{font-size:13px;color:var(--grey);margin-top:6px}
+.proof{background:var(--ink);color:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:24px}
+.stats div{border-top:2px solid var(--red);padding-top:12px}
+.stats strong{display:block;font-stretch:112%;font-weight:800;font-size:clamp(36px,4vw,52px);line-height:1;white-space:nowrap}
+.ph{border:2px dashed var(--grey);padding:16px 18px;color:var(--grey);font-size:15px}
+.proof .ph{margin-top:28px;border-color:#777;color:#aaa}
+.ph b{color:var(--red)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px}
+.pas p{font-size:17px}
+.checks{list-style:none;padding:0;margin:0 0 18px}
+.checks li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line);max-width:62ch}
+.checks li::before{content:"";position:absolute;left:0;top:13px;width:16px;height:16px;background:var(--red);clip-path:polygon(14% 44%,0 60%,40% 100%,100% 22%,86% 8%,40% 70%)}
+.sticky{position:sticky;top:96px;align-self:start}
+.vps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:4px solid var(--ink);margin-top:36px}
+.vp{padding:28px 28px 28px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px}
+.vp:nth-child(even){padding-left:28px;border-left:1px solid var(--line)}
+.vp .n{font-stretch:125%;font-weight:800;font-size:52px;line-height:.9;color:var(--red)}
+.vp p{margin:10px 0 0;color:var(--grey)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.step{background:var(--soft);padding:24px}
+.step .t{font-weight:700;color:var(--red);font-size:15px;white-space:nowrap}
+.step h3{margin:6px 0 10px}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:32px;border-top:4px solid var(--ink)}
+.faq div{padding:22px 0;border-bottom:1px solid var(--line)}
+.faq h3{font-size:19px;margin-bottom:8px}
+.faq p{color:var(--grey);margin:0}
+.final{background:var(--red);color:#fff}
+.final .split{align-items:start}
+.final .checks li{border-color:rgba(255,255,255,.3)}
+.final .checks li::before{background:#fff}
+form{background:var(--bg);color:var(--ink);padding:28px;display:grid;gap:16px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select{width:100%;font:16px Archivo,sans-serif;padding:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px}
+form .btn{width:100%}
+.ok{font-weight:600;padding:12px;background:var(--soft)}
+footer{border-top:4px solid var(--ink)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px;font-size:15px}
+footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:6px}
+footer .small{grid-column:1/-1;color:var(--grey);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:900px){.hero,.split{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.wall{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.vps,.faq{grid-template-columns:minmax(0,1fr)}.vp:nth-child(even){padding-left:0;border-left:0}.steps{grid-template-columns:minmax(0,1fr)}nav .tel{display:none}}
+@media(prefers-reduced-motion:reduce){.tok{display:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">Pipeline <b>&amp;</b> Co.</a>
+  <span class="tel">Call 555 0142</span>
+  <a class="btn" href="#audit">Get my free pipeline audit</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="tag"><span>For founders</span>Sales workshops and tools for founders who still close every deal</p>
+      <h1>Stop being your company's only salesperson in 30 days</h1>
+    </div>
+    <div>
+      <p class="sub">Every deal waits on you, and the month dies the week you get busy. The Pipeline Method gives you a weekly sales rhythm, scripts and a tracker your team can run, with meetings booked without you inside 30 days.</p>
+      <a class="btn" href="#audit">Get my free pipeline audit</a>
+      <p class="fud">Free 30 minute call. No pitch deck. You keep the audit notes.</p>
+    </div>
+  </div>
+  <div class="fig" id="route" role="img" aria-label="A sales pipeline drawn as a train line with five stations: Target, Open, Meet, Propose, Client. Deals thin out from 40 prospects to 2 clients."></div>
+  <p class="caption">The Pipeline Method, drawn as one week of a founder's pipeline. Example numbers.</p>
+</div></header>
+
+<section class="band proof"><div class="wrap">
+  <div class="stats">
+    <div><strong>2 days</strong>Live, hands-on workshop</div>
+    <div><strong>12</strong>Founders max per room</div>
+    <div><strong>14</strong>Ready-to-use tools in the kit</div>
+    <div><strong>30 days</strong>Of check-ins after the room</div>
+  </div>
+  <p class="ph"><b>Placeholder.</b> Client logos and a short founder quote with name, photo and company go here after the first cohort. Do not publish until they are real.</p>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div class="sticky">
+    <h2>You are not bad at sales. You just never had a system.</h2>
+    <p class="ph" style="margin-top:24px"><b>Placeholder.</b> One result stat from a past client, e.g. "Meetings per week, before and after".</p>
+  </div>
+  <div class="pas">
+    <p><strong>Dear founder,</strong></p>
+    <ul class="checks">
+      <li>Do you close almost every deal yourself?</li>
+      <li>Are your best months followed by your worst ones?</li>
+      <li>Have you hired a salesperson who never quite worked out?</li>
+    </ul>
+    <p>You started this company to build something. Not to chase follow-ups at 11pm.</p>
+    <p>But right now, sales lives in your head. And your calendar.</p>
+    <p>So when you get busy delivering, the pipeline goes quiet.</p>
+    <ul class="checks">
+      <li>Leads come from referrals and luck, never from a plan</li>
+      <li>Follow-ups slip because nobody owns them</li>
+      <li>New hires get "watch me" instead of a playbook</li>
+      <li>You cannot tell what next month will bring in</li>
+    </ul>
+    <p>Every quarter like this costs you deals you never even saw.</p>
+    <p>You do NOT need a sales VP. You do NOT need an expensive CRM or a thicker book.</p>
+    <p>You need a <strong>simple, written system</strong> your team runs every week, WITHOUT you in every call.</p>
+    <p>That is what we build with you, in the room, in two days.</p>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2>What changes when sales stops living in your head</h2>
+  <div class="vps">
+    <div class="vp"><span class="n">1</span><div><h3>Leave with a working pipeline you built in the room, not a binder of theory</h3><p>Day one ends with your real target list and first outreach written. We do the setup with you, so you do not have to figure it out alone.</p></div></div>
+    <div class="vp"><span class="n">2</span><div><h3>Hand off prospecting with scripts your team can run on Monday</h3><p>Outreach, call and follow-up scripts written in your words, for your buyer. Anyone on your team can pick them up.</p></div></div>
+    <div class="vp"><span class="n">3</span><div><h3>Know next month's revenue with one weekly tracker and a 30 minute rhythm</h3><p>A single sheet and one standing meeting. You see every deal, its stage and its next step, without chasing anyone.</p></div></div>
+    <div class="vp"><span class="n">4</span><div><h3>Learn next to 11 other founders, so you get real answers, not a lecture</h3><p>Small rooms only. You work on your own business while founders at your stage pressure-test your plan.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Three simple steps to a pipeline that runs without you</h2>
+  <div class="steps">
+    <div class="step"><span class="t">Step 1 · 30 minutes</span><h3>Free pipeline audit</h3><p>We map where your deals come from and where they stall. You get the notes either way.</p></div>
+    <div class="step"><span class="t">Step 2 · 2 days</span><h3>Founder Sales Sprint</h3><p>Build your target list, scripts, tracker and weekly rhythm in the room, with the full toolkit.</p></div>
+    <div class="step"><span class="t">Step 3 · 30 days</span><h3>Run it with check-ins</h3><p>Weekly check-ins while your team runs the system. We fix what breaks before it stalls.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2>What founders say after the room</h2>
+  <div class="wall">
+    <p class="ph"><b>Placeholder testimonial.</b> Real quote, founder name, photo, company. Ideally a before and after number.</p>
+    <p class="ph"><b>Placeholder case study.</b> "From X meetings a month to Y in 30 days." Real client, real figures only.</p>
+    <p class="ph"><b>Placeholder founder bio.</b> Who runs the workshops, years in sales, teams built, deals closed.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Fair questions before you book</h2>
+  <div class="faq">
+    <div><h3>"I don't have time for a two-day workshop."</h3><p>You are already spending that time on sales, just scattered. Two focused days replace months of guessing.</p></div>
+    <div><h3>"I'm not a natural salesperson."</h3><p>Good. The method is built for founders who would rather build than sell. It runs on process, not personality.</p></div>
+    <div><h3>"We tried sales training before. Nothing stuck."</h3><p>Most training ends when the room does. You leave with your own tools built, and 30 days of check-ins to make them stick.</p></div>
+    <div><h3>"Do I need a CRM?"</h3><p>No. The tracker works in a spreadsheet. If you already use a CRM, we set the system up inside it.</p></div>
+    <div><h3>"What happens on the free audit?"</h3><p>A 30 minute call about your current pipeline. You leave with written notes, whether you join or not.</p></div>
+    <div><h3>"Can my first sales hire come too?"</h3><p>Yes. Bring the person who will run the system. Many founders do.</p></div>
+  </div>
+</div></section>
+
+<section class="band final" id="audit"><div class="wrap split">
+  <div>
+    <h2>Get your free pipeline audit</h2>
+    <ul class="checks" style="margin-top:24px">
+      <li>See exactly where your deals stall today</li>
+      <li>Get the first three fixes, written down</li>
+      <li>Find out if the Sprint fits your business, with zero pressure</li>
+    </ul>
+    <p>We reply within 24 hours to book your call.</p>
+    <p class="ph" style="border-color:rgba(255,255,255,.6);color:#fff"><b style="color:#fff">Placeholder.</b> Short testimonial with name, title and company.</p>
+  </div>
+  <form id="f" novalidate>
+    <div><label for="nm">Your name</label><input id="nm" autocomplete="name" required></div>
+    <div><label for="em">Work email</label><input id="em" type="email" autocomplete="email" required></div>
+    <div><label for="co">Company</label><input id="co" autocomplete="organization" required></div>
+    <div><label for="pain">Biggest sales headache</label><select id="pain"><option>I close every deal myself</option><option>Leads are unpredictable</option><option>My sales hire is not working out</option><option>Follow-ups keep slipping</option></select></div>
+    <button class="btn" type="submit">Book my free audit</button>
+    <p class="fud" style="margin:0">No spam. No pressure. 100% secure.</p>
+    <p class="ok" id="ok" hidden></p>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><a class="logo" href="#top">Pipeline <b>&amp;</b> Co.</a><p style="margin-top:10px;color:var(--grey)">Sales workshops and tools for founder-led businesses.</p></div>
+  <ul><li><strong>Workshops</strong></li><li><a href="#audit">Founder Sales Sprint</a></li><li><a href="#audit">Free pipeline audit</a></li></ul>
+  <ul><li><strong>Contact</strong></li><li>hello@pipelineandco.com</li><li>555 0142</li></ul>
+  <ul><li><strong>Follow</strong></li><li>LinkedIn: Pipeline &amp; Co.</li><li>Instagram: @pipelineandco</li></ul>
+  <p class="small">© 2026 Pipeline &amp; Co. · Privacy · Terms. Phone number is sample. Dashed boxes are placeholders for real proof.</p>
+</div></footer>
+
+<script>
+{
+const st=[["Target",40],["Open",18],["Meet",9],["Propose",4],["Client",2]];
+const s=document.getElementById('route');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,m=Math.max(28,W*.04),y=H*.42,narrow=W<560;
+  const xs=st.map((_,i)=>m+i*(W-2*m)/(st.length-1));
+  let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+  let dots='';
+  st.forEach(([_,n],i)=>{
+    const x0=i?xs[i-1]:m-10,x1=xs[i],cols=Math.ceil(n/(narrow?6:4));
+    for(let k=0;k<n;k++){const cx=x1-18-(k%cols)*(narrow?5:9)-r()*3,cy=y-14-Math.floor(k/cols)*(narrow?6:9);if(cx>x0+10)dots+=`<circle cx="${cx}" cy="${cy}" r="${narrow?2.2:3.4}" fill="var(--ink)" opacity=".75"/>`}
+  });
+  const stations=st.map(([l,n],i)=>`<circle cx="${xs[i]}" cy="${y}" r="${narrow?9:13}" fill="var(--bg)" stroke="var(--red)" stroke-width="${narrow?4:6}"/>
+    <text x="${xs[i]}" y="${y+(narrow?34:44)}" text-anchor="middle" font-size="${narrow?13:16}" font-weight="700" fill="var(--ink)">${l}</text>
+    <text x="${xs[i]}" y="${y+(narrow?52:68)}" text-anchor="middle" font-size="${narrow?20:30}" font-weight="800" font-stretch="125%" fill="${i==4?'var(--red)':'var(--ink)'}">${n}</text>`).join('');
+  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <style>text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Archivo,sans-serif}</style>
+    <line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--ink)" stroke-width="${narrow?8:12}"/>
+    ${dots}${stations}
+    <circle class="tok" r="${narrow?5:7}" fill="var(--red)"><animateMotion dur="7s" repeatCount="indefinite" path="M${m},${y} L${W-m},${y}"/></circle>
+  </svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const f=document.getElementById('f'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const nm=f.nm.value.trim(),em=f.em.value.trim(),co=f.co.value.trim();
+  ok.hidden=false;
+  if(!nm||!co||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ok.textContent='Please add your name, a valid work email and your company.';return}
+  ok.textContent=`Thanks, ${nm}. This form is a preview and is not connected yet, so nothing was sent.`;
+});
+}
+</script>
+
+</body>
+</html>
