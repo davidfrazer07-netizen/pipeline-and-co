@@ -220,7 +220,7 @@ footer .small{grid-column:1/-1;color:var(--grey);font-size:13px;border-top:1px s
     <div><label for="co">Company</label><input id="co" autocomplete="organization" required></div>
     <div><label for="pain">Biggest sales headache</label><select id="pain"><option>I close every deal myself</option><option>Leads are unpredictable</option><option>My sales hire is not working out</option><option>Follow-ups keep slipping</option></select></div>
     <button class="btn" type="submit">Book my free audit</button>
-    <p class="fud" style="margin:0">Opens your email app with the request ready to send to hello@pipelineandco.com. No spam. No pressure.</p>
+    <p class="fud" style="margin:0">Opens your email app with the request ready to send to hello@pipeline-co.in. No spam. No pressure.</p>
     <p class="ok" id="ok" hidden></p>
   </form>
 </div></section>
@@ -228,7 +228,7 @@ footer .small{grid-column:1/-1;color:var(--grey);font-size:13px;border-top:1px s
 <footer class="band"><div class="wrap">
   <div><a class="logo" href="#top">Pipeline <b>&amp;</b> Co.</a><p style="margin-top:10px;color:var(--grey)">Sales workshops and tools for founder-led businesses.</p></div>
   <ul><li><strong>Workshops</strong></li><li><a href="#audit">Founder Sales Sprint</a></li><li><a href="#audit">Free pipeline audit</a></li></ul>
-  <ul><li><strong>Contact</strong></li><li>hello@pipelineandco.com</li><li>555 0142</li></ul>
+  <ul><li><strong>Contact</strong></li><li>hello@pipeline-co.in</li><li>555 0142</li></ul>
   <ul><li><strong>Follow</strong></li><li>LinkedIn: Pipeline &amp; Co.</li><li>Instagram: @pipelineandco</li></ul>
   <p class="small">© 2026 Pipeline &amp; Co. · Privacy · Terms.</p>
 </div></footer>
@@ -258,9 +258,9 @@ f.addEventListener('submit',e=>{
   if(!nm||!co||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ok.hidden=false;ok.textContent='Please add your name, a valid work email and your company.';return}
   const subject=`Free pipeline audit request: ${co}`;
   const body=`Hi Pipeline & Co.,\n\nI'd like to book a free 30 minute pipeline audit.\n\nName: ${nm}\nWork email: ${em}\nCompany: ${co}\nBiggest sales headache: ${pn}\n\nThanks,\n${nm}`;
-  const href=`mailto:hello@pipelineandco.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const href=`mailto:hello@pipeline-co.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   ok.hidden=false;
-  ok.textContent='Your email app should open with the request ready. If it does not, email hello@pipelineandco.com with your details.';
+  ok.textContent='Your email app should open with the request ready. If it does not, email hello@pipeline-co.in with your details.';
   window.location.href=href;
 });
 }
