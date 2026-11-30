@@ -67,6 +67,11 @@ nav .btn{min-height:44px;font-size:15px;padding:0 16px}
 .step .t{font-weight:700;color:var(--red);font-size:15px;white-space:nowrap}
 .step h3{margin:6px 0 10px}
 .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:32px 0 0;padding:0;list-style:none;counter-reset:k;border-top:4px solid var(--ink)}
+.kit li{counter-increment:k;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--grey)}
+.kit li::before{content:counter(k);grid-row:span 2;font-stretch:125%;font-weight:800;font-size:28px;line-height:1;color:var(--red)}
+.kit strong{color:var(--ink)}
+@media(max-width:720px){.kit{grid-template-columns:minmax(0,1fr)}}
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:32px;border-top:4px solid var(--ink)}
 .faq div{padding:22px 0;border-bottom:1px solid var(--line)}
 .faq h3{font-size:19px;margin-bottom:8px}
@@ -94,15 +99,13 @@ footer .small{grid-column:1/-1;color:var(--grey);font-size:13px;border-top:1px s
 
 <nav><div class="wrap">
   <a class="logo" href="#top">Pipeline <b>&amp;</b> Co.</a>
-  <span class="tel">Call 555 0142</span>
   <a class="btn" href="#audit">Get my free pipeline audit</a>
 </div></nav>
 
 <header class="band" id="top"><div class="wrap">
   <div class="hero">
     <div>
-      <p class="tag"><span>For founders</span>Sales workshops and tools for founders who still close every deal</p>
-      <h1>Stop being your company's only salesperson in 30 days</h1>
+      <h1>Stop being your company's only salesperson in <span style="color:var(--red)">30 days</span></h1>
     </div>
     <div>
       <p class="sub">Every deal waits on you, and the month dies the week you get busy. The Pipeline Method gives you a weekly sales rhythm, scripts and a tracker your team can run, with meetings booked without you inside 30 days.</p>
@@ -121,13 +124,11 @@ footer .small{grid-column:1/-1;color:var(--grey);font-size:13px;border-top:1px s
     <div><strong>14</strong>Ready-to-use tools in the kit</div>
     <div><strong>30 days</strong>Of check-ins after the room</div>
   </div>
-  <p class="ph"><b>Placeholder.</b> Client logos and a short founder quote with name, photo and company go here after the first cohort. Do not publish until they are real.</p>
 </div></section>
 
 <section class="band"><div class="wrap split">
   <div class="sticky">
     <h2>You are not bad at sales. You just never had a system.</h2>
-    <p class="ph" style="margin-top:24px"><b>Placeholder.</b> One result stat from a past client, e.g. "Meetings per week, before and after".</p>
   </div>
   <div class="pas">
     <p><strong>Dear founder,</strong></p>
@@ -172,12 +173,23 @@ footer .small{grid-column:1/-1;color:var(--grey);font-size:13px;border-top:1px s
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="wrap">
-  <h2>What founders say after the room</h2>
-  <div class="wall">
-    <p class="ph"><b>Placeholder testimonial.</b> Real quote, founder name, photo, company. Ideally a before and after number.</p>
-    <p class="ph"><b>Placeholder case study.</b> "From X meetings a month to Y in 30 days." Real client, real figures only.</p>
-    <p class="ph"><b>Placeholder founder bio.</b> Who runs the workshops, years in sales, teams built, deals closed.</p>
-  </div>
+  <h2>The 14 tools you take home</h2>
+  <ol class="kit">
+    <li><strong>Ideal customer worksheet</strong>Who buys, why, and who to ignore</li>
+    <li><strong>Target list template</strong>Your first 100 accounts, ranked</li>
+    <li><strong>LinkedIn outreach scripts</strong>Connection and first message</li>
+    <li><strong>Cold email templates</strong>A 3 touch sequence in your words</li>
+    <li><strong>Call opener script</strong>The first 30 seconds, handled</li>
+    <li><strong>Discovery call guide</strong>Questions that qualify fast</li>
+    <li><strong>Objection handling sheet</strong>Answers to the top 8 pushbacks</li>
+    <li><strong>Proposal template</strong>One page, sent within 24 hours</li>
+    <li><strong>Follow-up cadence</strong>Who to chase, when and how</li>
+    <li><strong>Pipeline tracker</strong>One sheet, every deal, every stage</li>
+    <li><strong>Monday meeting agenda</strong>30 minutes, 3 questions</li>
+    <li><strong>Deal review checklist</strong>Spot stuck deals early</li>
+    <li><strong>Referral ask script</strong>Turn every client into the next lead</li>
+    <li><strong>New hire sales playbook</strong>Hand it all to your first rep</li>
+  </ol>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -201,7 +213,6 @@ footer .small{grid-column:1/-1;color:var(--grey);font-size:13px;border-top:1px s
       <li>Find out if the Sprint fits your business, with zero pressure</li>
     </ul>
     <p>We reply within 24 hours to book your call.</p>
-    <p class="ph" style="border-color:rgba(255,255,255,.6);color:#fff"><b style="color:#fff">Placeholder.</b> Short testimonial with name, title and company.</p>
   </div>
   <form id="f" novalidate>
     <div><label for="nm">Your name</label><input id="nm" autocomplete="name" required></div>
@@ -209,7 +220,7 @@ footer .small{grid-column:1/-1;color:var(--grey);font-size:13px;border-top:1px s
     <div><label for="co">Company</label><input id="co" autocomplete="organization" required></div>
     <div><label for="pain">Biggest sales headache</label><select id="pain"><option>I close every deal myself</option><option>Leads are unpredictable</option><option>My sales hire is not working out</option><option>Follow-ups keep slipping</option></select></div>
     <button class="btn" type="submit">Book my free audit</button>
-    <p class="fud" style="margin:0">No spam. No pressure. 100% secure.</p>
+    <p class="fud" style="margin:0">Opens your email app with the request ready to send to hello@pipelineandco.com. No spam. No pressure.</p>
     <p class="ok" id="ok" hidden></p>
   </form>
 </div></section>
@@ -219,7 +230,7 @@ footer .small{grid-column:1/-1;color:var(--grey);font-size:13px;border-top:1px s
   <ul><li><strong>Workshops</strong></li><li><a href="#audit">Founder Sales Sprint</a></li><li><a href="#audit">Free pipeline audit</a></li></ul>
   <ul><li><strong>Contact</strong></li><li>hello@pipelineandco.com</li><li>555 0142</li></ul>
   <ul><li><strong>Follow</strong></li><li>LinkedIn: Pipeline &amp; Co.</li><li>Instagram: @pipelineandco</li></ul>
-  <p class="small">© 2026 Pipeline &amp; Co. · Privacy · Terms. Phone number is sample. Dashed boxes are placeholders for real proof.</p>
+  <p class="small">© 2026 Pipeline &amp; Co. · Privacy · Terms.</p>
 </div></footer>
 
 <script>
@@ -229,19 +240,13 @@ const s=document.getElementById('route');
 const draw=()=>{
   const W=s.clientWidth,H=s.clientHeight,m=Math.max(28,W*.04),y=H*.42,narrow=W<560;
   const xs=st.map((_,i)=>m+i*(W-2*m)/(st.length-1));
-  let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
-  let dots='';
-  st.forEach(([_,n],i)=>{
-    const x0=i?xs[i-1]:m-10,x1=xs[i],cols=Math.ceil(n/(narrow?6:4));
-    for(let k=0;k<n;k++){const cx=x1-18-(k%cols)*(narrow?5:9)-r()*3,cy=y-14-Math.floor(k/cols)*(narrow?6:9);if(cx>x0+10)dots+=`<circle cx="${cx}" cy="${cy}" r="${narrow?2.2:3.4}" fill="var(--ink)" opacity=".75"/>`}
-  });
   const stations=st.map(([l,n],i)=>`<circle cx="${xs[i]}" cy="${y}" r="${narrow?9:13}" fill="var(--bg)" stroke="var(--red)" stroke-width="${narrow?4:6}"/>
     <text x="${xs[i]}" y="${y+(narrow?34:44)}" text-anchor="middle" font-size="${narrow?13:16}" font-weight="700" fill="var(--ink)">${l}</text>
     <text x="${xs[i]}" y="${y+(narrow?52:68)}" text-anchor="middle" font-size="${narrow?20:30}" font-weight="800" font-stretch="125%" fill="${i==4?'var(--red)':'var(--ink)'}">${n}</text>`).join('');
   s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
     <style>text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Archivo,sans-serif}</style>
     <line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--ink)" stroke-width="${narrow?8:12}"/>
-    ${dots}${stations}
+    ${stations}
     <circle class="tok" r="${narrow?5:7}" fill="var(--red)"><animateMotion dur="7s" repeatCount="indefinite" path="M${m},${y} L${W-m},${y}"/></circle>
   </svg>`;
 };
@@ -249,10 +254,14 @@ const ro=new ResizeObserver(draw);ro.observe(s);
 const f=document.getElementById('f'),ok=document.getElementById('ok');
 f.addEventListener('submit',e=>{
   e.preventDefault();
-  const nm=f.nm.value.trim(),em=f.em.value.trim(),co=f.co.value.trim();
+  const nm=f.nm.value.trim(),em=f.em.value.trim(),co=f.co.value.trim(),pn=f.pain.value;
+  if(!nm||!co||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ok.hidden=false;ok.textContent='Please add your name, a valid work email and your company.';return}
+  const subject=`Free pipeline audit request: ${co}`;
+  const body=`Hi Pipeline & Co.,\n\nI'd like to book a free 30 minute pipeline audit.\n\nName: ${nm}\nWork email: ${em}\nCompany: ${co}\nBiggest sales headache: ${pn}\n\nThanks,\n${nm}`;
+  const href=`mailto:hello@pipelineandco.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   ok.hidden=false;
-  if(!nm||!co||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ok.textContent='Please add your name, a valid work email and your company.';return}
-  ok.textContent=`Thanks, ${nm}. This form is a preview and is not connected yet, so nothing was sent.`;
+  ok.textContent='Your email app should open with the request ready. If it does not, email hello@pipelineandco.com with your details.';
+  window.location.href=href;
 });
 }
 </script>
