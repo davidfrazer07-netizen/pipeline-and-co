@@ -26,7 +26,7 @@ h2{font-size:clamp(28px,3.4vw,42px);max-width:22ch}
 h3{font-size:20px;line-height:1.2}
 p{margin:0 0 14px;max-width:62ch}
 a{color:inherit}
-.eyebrow{font-stretch:112%;font-weight:800;color:var(--red);font-size:clamp(20px,2vw,26px);letter-spacing:-.01em;margin-bottom:14px}
+.eyebrow{font-stretch:112%;font-weight:800;color:var(--red);font-size:clamp(18px,1.8vw,24px);letter-spacing:-.01em;margin-bottom:14px}
 .red{color:var(--red)}
 mark{background:none;color:var(--red);font-weight:700}
 .track{height:6px;background:var(--line);margin-top:36px}
@@ -288,7 +288,8 @@ footer .small{color:var(--grey);font-size:13px}
     },1000);
     return li;
   }
-  function add(){mins++;tickClock();board.prepend(makeRow(false));while(board.children.length>4)board.lastChild.remove();}
+  var adds=0;
+  function add(){if(++adds%4===0){mins++;tickClock();}board.prepend(makeRow(false));while(board.children.length>4)board.lastChild.remove();}
   tickClock();
   // How it works: step through the four weeks
   (function(){
