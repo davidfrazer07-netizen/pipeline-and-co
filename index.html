@@ -3,420 +3,317 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Sales workshops and tools that help B2B small businesses build a pipeline their team runs. Get your free Pipeline Health Score.">
-<title>Pipeline &amp; Co. | B2B sales pipeline workshops</title>
+<title>Pipeline &amp; Co. | AI lead system for real estate brokerages</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Every lead answered in seconds. Every qualified buyer on your agents' calendar. An AI receptionist for real estate brokerages, by Pipeline & Co.">
+<meta property="og:site_name" content="Pipeline &amp; Co.">
+<meta property="og:title" content="Pipeline &amp; Co. | Every lead answered in seconds">
+<meta property="og:description" content="An AI receptionist that replies in seconds, calls in minutes, scores every buyer and books the serious ones.">
+<meta property="og:url" content="https://pipeline-co.in/">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a lead generation site for B2B small and mid-size businesses, confident and plain
-   IDEA a Swiss railway timetable: the sales pipeline as a line with five stations every deal passes
-   PICTURE the route in the hero, then the same five stations scored live by the Pipeline Health Score quiz
-   COLOUR white ground, black ink, signal red for action, one grey; night is near-black
-   TYPE Archivo wide 800 for display, Archivo for text
-   LAYOUT laptop: headline left, CTAs right, route beneath; quiz questions left, sticky score right. phone: one column, slim sticky score bar */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f3f3f3);--red:#e4002b;--grey:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f4f4f4,#181818)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
 html{scroll-padding-top:80px}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;margin:0;overflow-x:clip}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
-h1{font-size:clamp(34px,5vw,60px);max-width:17ch}
+h1{font-size:clamp(34px,4.8vw,58px);max-width:16ch}
 h2{font-size:clamp(28px,3.4vw,42px);max-width:22ch}
 h3{font-size:20px;line-height:1.2}
 p{margin:0 0 14px;max-width:62ch}
 a{color:inherit}
+.eyebrow{font-stretch:112%;font-weight:800;color:var(--red);font-size:clamp(18px,1.8vw,24px);letter-spacing:-.01em;margin-bottom:14px}
 .red{color:var(--red)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--red);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+mark{background:none;color:var(--red);font-weight:700}
+.track{height:6px;background:var(--line);margin-top:36px}
+.track i{display:block;height:100%;width:0;background:var(--red);transition:width .6s ease}
+.steps.live .step{transition:background .35s,color .35s}
+.steps.live .step.on{background:var(--ink);color:var(--bg)}
+.steps.live .step.on p{color:var(--bg);opacity:.8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;background:var(--red);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
 .btn:hover{background:#c30025}.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.btn[disabled]{opacity:.6;cursor:wait}
-.alt{font-weight:600;margin-left:18px;white-space:nowrap}
+.btn svg{width:20px;height:20px}
 .fud{color:var(--grey);font-size:14px;margin-top:10px}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:4px solid var(--ink);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
-nav .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:4px solid var(--ink);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:22px}
 .logo{font-stretch:112%;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
 .logo b{color:var(--red)}
-nav .lk{font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
-nav .lk:hover{color:var(--red)}
 nav .btn{min-height:44px;font-size:15px;padding:0 16px}
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 56px;align-items:end}
-.sub{font-size:18px;margin:0 0 22px}
-.fig{position:relative;height:clamp(240px,28vw,330px);margin-top:44px;border-top:4px solid var(--ink)}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.caption{font-size:13px;color:var(--grey);margin-top:6px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 56px;align-items:center}
+.sub{font-size:18px;margin:20px 0 26px}
+
+/* live departures board */
+.board{background:#0e0e0e;color:#f3f3f3;border-top:4px solid var(--red)}
+.bh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #2c2c2c;font-weight:700;font-size:15px}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+#clock{font-variant-numeric:tabular-nums;font-stretch:112%;font-weight:800;font-size:20px}
+.cols,#board li{display:grid;grid-template-columns:7.6em 3.6em minmax(0,1fr);gap:12px;padding:0 20px}
+.cols{font-size:12px;font-weight:700;color:#8a8a8a;padding-top:10px;padding-bottom:6px}
+#board{list-style:none;margin:0;padding:0;min-height:236px}
+#board li{position:relative;align-items:center;min-height:59px;border-bottom:1px solid #2c2c2c;font-size:15px;animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(-10px)}}
+#board .src{font-weight:700}
+#board .t{font-variant-numeric:tabular-nums;color:#cfcfcf}
+#board .st{font-weight:600}
+#board li::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;background:var(--red);width:0;transition:width .6s}
+#board li[data-state=sent]::after{width:33%}
+#board li[data-state=calling]::after{width:66%}
+#board li[data-state=done]::after{width:100%;background:#555}
+#board li[data-state=calling] .st{color:#ffb3c0}
+#board li.hot{background:var(--red)}
+#board li.hot .st,#board li.hot .t{color:#fff}
+#board li.hot::after{background:#fff}
+.bf{padding:12px 20px;font-size:13px;color:#8a8a8a}
+
 .proof{background:var(--ink);color:var(--bg)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:24px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .stats div{border-top:2px solid var(--red);padding-top:12px}
-.stats strong{display:block;font-stretch:112%;font-weight:800;font-size:clamp(36px,4vw,52px);line-height:1;white-space:nowrap}
+.stats strong{display:block;font-stretch:112%;font-weight:800;font-size:clamp(30px,3.4vw,46px);line-height:1.05}
+.stats span{font-size:15px}
+
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px}
 .pas p{font-size:17px}
 .checks{list-style:none;padding:0;margin:0 0 18px}
-.checks li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line);max-width:62ch}
+.checks li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line);max-width:62ch;font-weight:600}
 .checks li::before{content:"";position:absolute;left:0;top:13px;width:16px;height:16px;background:var(--red);clip-path:polygon(14% 44%,0 60%,40% 100%,100% 22%,86% 8%,40% 70%)}
-.sticky{position:sticky;top:96px;align-self:start}
-.quiz{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;margin-top:36px;align-items:start}
-.qs{border-top:4px solid var(--ink)}
-fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:18px 0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px}
-legend{display:contents}
-.qn{font-stretch:125%;font-weight:800;font-size:24px;color:var(--red);line-height:1.1;grid-row:span 2}
-.qt{font-weight:600;font-size:17px;line-height:1.35}
-.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.opts label{position:relative;margin:0}
-.opts input{position:absolute;opacity:0;width:1px;height:1px}
-.opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);font-weight:600;font-size:15px;cursor:pointer}
-.opts input:checked+span{background:var(--ink);color:var(--bg)}
-.opts input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
-.opts span:hover{border-color:var(--red)}
-.panel{background:#0e0e0e;color:#fff;border:1px solid var(--line);padding:28px;position:sticky;top:96px}
-.big{font-stretch:125%;font-weight:800;font-size:clamp(64px,8vw,104px);line-height:.9;letter-spacing:-.03em}
-.big small{font-size:.32em;letter-spacing:0;color:#9a9a9a}
-.meter{height:10px;background:#333;margin:18px 0 10px}
-.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
-.band-t{font-stretch:112%;font-weight:800;font-size:24px;margin:14px 0 6px}
-.panel p{color:#cfcfcf;font-size:15px}
-.panel form{padding:0;background:none;color:inherit;margin-top:18px}
-.panel input,.panel select{border-color:#fff;background:#0e0e0e;color:#fff}
-.panel label{color:#fff}
-.qbar{display:none}
-.stn{display:grid;gap:14px;margin-top:22px}
-.stn div{display:grid;grid-template-columns:96px minmax(0,1fr) 4.2em;gap:4px 12px;align-items:center;font-size:15px}
-.stn b{font-weight:700}
-.stn .bar{height:10px;background:#333}
-.stn .bar i{display:block;height:100%;background:var(--red)}
-.stn em{font-style:normal;white-space:nowrap;font-weight:700;text-align:right}
-.stn p{grid-column:1/-1;margin:0;color:#cfcfcf;font-size:14px}
-.vps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:4px solid var(--ink);margin-top:36px}
+
+.vps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:4px solid var(--ink);margin-top:36px}
 .vp{padding:28px 28px 28px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px}
 .vp:nth-child(even){padding-left:28px;border-left:1px solid var(--line)}
 .vp .n{font-stretch:125%;font-weight:800;font-size:52px;line-height:.9;color:var(--red)}
 .vp p{margin:10px 0 0;color:var(--grey)}
-.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:36px}
-.who div{border-top:4px solid var(--red);padding-top:16px}
-.who .sz{font-size:14px;font-weight:700;color:var(--grey);margin:6px 0 10px}
-.who p{font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:36px}
 .step{background:var(--soft);padding:24px}
-.step .t{font-weight:700;color:var(--red);font-size:15px;white-space:nowrap}
+.step .t{font-weight:700;color:var(--red);font-size:15px}
 .step h3{margin:6px 0 10px}
-.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:32px 0 0;padding:0;list-style:none;counter-reset:k;border-top:4px solid var(--ink)}
-.kit li{counter-increment:k;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--grey)}
-.kit li::before{content:counter(k);grid-row:span 2;font-stretch:125%;font-weight:800;font-size:28px;line-height:1;color:var(--red)}
-.kit strong{color:var(--ink)}
+.step p{color:var(--grey);margin:0}
+
+.pcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pcards div{border-top:2px solid var(--red);padding-top:16px}
+.pcards strong{display:block;font-stretch:125%;font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1;margin-bottom:12px}
+
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:32px;border-top:4px solid var(--ink)}
 .faq div{padding:22px 0;border-bottom:1px solid var(--line)}
 .faq h3{font-size:19px;margin-bottom:8px}
 .faq p{color:var(--grey);margin:0}
+
 .final{background:var(--red);color:#fff}
-.final .split{align-items:start}
+.final .split{align-items:center}
 .final .checks li{border-color:rgba(255,255,255,.3)}
 .final .checks li::before{background:#fff}
-form{background:var(--bg);color:var(--ink);padding:28px;display:grid;gap:16px}
-label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
-input,select{width:100%;font:16px Archivo,sans-serif;padding:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
-input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px}
-form .btn{width:100%}
-.hp{position:absolute;left:-9999px}
-.ok{font-weight:600;padding:12px;background:var(--soft);color:var(--ink);margin:0}
+.final .btn{background:#0e0e0e}.final .btn:hover{background:#2a2a2a}
+.final .fud{color:#ffe0e6}
 footer{border-top:4px solid var(--ink)}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px;font-size:15px}
-footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:6px}
-footer .small{grid-column:1/-1;color:var(--grey);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
-@media(max-width:1000px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.hero,.split,.quiz{grid-template-columns:minmax(0,1fr)}.sticky,.panel{position:static}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .qbar{display:flex;position:sticky;top:72px;z-index:4;background:var(--ink);color:var(--bg);padding:10px 14px;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:12px}}
-@media(max-width:720px){.vps,.faq,.kit{grid-template-columns:minmax(0,1fr)}.vp:nth-child(even){padding-left:0;border-left:0}.steps{grid-template-columns:minmax(0,1fr)}nav .lk{display:none}.alt{display:block;margin:14px 0 0}}
-@media(max-width:520px){.who{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.tok{display:none}.meter i{transition:none}}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:15px}
+footer .small{color:var(--grey);font-size:13px}
+
+@media(max-width:900px){.hero,.split{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.vps,.faq,.pcards,.steps{grid-template-columns:minmax(0,1fr)}.vp:nth-child(even){padding-left:0;border-left:0}}
+@media(max-width:520px){.hero .btn{width:100%}.cols,#board li{grid-template-columns:6.4em 3.2em minmax(0,1fr);gap:8px;padding:0 14px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.live i,#board li{animation:none}#board li::after{transition:none}}
 </style>
 </head>
 <body>
 
-<nav><div class="wrap">
-  <a class="logo" href="#top">Pipeline <b>&amp;</b> Co.</a>
-  <a class="lk" href="#score">Health Score</a>
-  <a class="lk" href="#how">How it works</a>
-  <a class="lk" href="#kit">Toolkit</a>
-  <a class="lk" href="#faq">FAQ</a>
-  <a class="btn" href="#audit">Book a free audit</a>
-</div></nav>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="/">Pipeline <b>&amp;</b> Co.</a>
+    <a class="btn" href="https://wa.me/919611442107?s=p" target="_blank" rel="noopener">Contact now</a>
+  </div>
+</nav>
 
-<header class="band" id="top"><div class="wrap">
-  <div class="hero">
+<header class="band">
+  <div class="wrap hero">
     <div>
-      <h1>Build a B2B sales pipeline your team runs in <span class="red">30 days</span></h1>
+      <h1>No lead goes cold. Your agents only meet serious buyers.</h1>
+      <p class="sub">Leads go cold while your agents are at showings. An AI receptionist replies in seconds, calls within minutes, scores every buyer 1 to 10 and books the serious ones. Live on your first lead source in 2 weeks.</p>
+      <a class="btn" href="https://wa.me/919611442107?s=p" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3c.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+        Contact now
+      </a>
+      <p class="fud">Opens WhatsApp. You talk to David directly. No pressure.</p>
+    </div>
+    <div class="board" role="img" aria-label="Simulated live feed: new leads arrive, get an email and SMS, an AI call, then a score and a booking.">
+      <div class="bh"><span class="live"><i></i>Incoming leads</span><span id="clock">--:--</span></div>
+      <div class="cols" aria-hidden="true"><span>Source</span><span>Time</span><span>Status</span></div>
+      <ol id="board" aria-hidden="true"></ol>
+      <p class="bf">Simulation of how every lead moves through the system.</p>
+    </div>
+  </div>
+</header>
+
+<div class="band proof" style="padding-block:40px">
+  <div class="wrap stats">
+    <div><strong>Seconds</strong><span>to the first email and SMS</span></div>
+    <div><strong>Minutes</strong><span>to a qualifying AI call</span></div>
+    <div><strong>24/7</strong><span>including weekends and showings</span></div>
+    <div><strong class="red">~11 sec</strong><span>after-call paperwork, live test</span></div>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">The problem</p>
+      <h2>Your leads don’t go cold because of bad agents. They go cold because <span class="red">agents are busy.</span></h2>
+    </div>
+    <div class="pas">
+      <ul class="checks">
+        <li>Do you get inquiries on 5 channels and no single list?</li>
+        <li>Are leads waiting hours because every agent is at a showing?</li>
+        <li>Have you lost “not ready yet” buyers who were ready 3 months later?</li>
+      </ul>
+      <p>You paid for leads that asked a simple question and waited. A faster brokerage answered first and won the client.</p>
+      <p>Then come no-shows, and paperwork typed by hand after every meeting.</p>
+      <p>You need every lead answered, scored and booked <strong>while your agents keep selling</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">What you get</p>
+    <h2>Five jobs your team stops doing by hand.</h2>
+    <div class="vps">
+      <div class="vp"><span class="n">1</span><div><h3>Reply to every inquiry in seconds, from every channel, without watching five inboxes</h3><p>Website, lead ads and email get an email, SMS and AI call. WhatsApp and Instagram DMs land in the same list. Duplicates are removed.</p></div></div>
+      <div class="vp"><span class="n">2</span><div><h3>Know who’s serious before your agent picks up the phone</h3><p>The AI receptionist qualifies on income, budget and location, then scores 1 to 10 with a written reason.</p></div></div>
+      <div class="vp"><span class="n">3</span><div><h3>Keep agents’ calendars full of buyers who actually show up</h3><p>Scores 5 to 7 get booked. 8 to 10 get booked and flagged. One-click confirmation and reminders 24h and 2h before.</p></div></div>
+      <div class="vp"><span class="n">4</span><div><h3>Stop losing “not ready yet” buyers to whoever calls them later</h3><p>Scores under 5 go on a nurture list with a check-in every 2 to 4 weeks, until they’re ready.</p></div></div>
+      <div class="vp"><span class="n">5</span><div><h3>Walk out of a meeting and find the paperwork already drafted</h3><p>Meeting summary, CRM update, recap email, document requests and invoice drafts. Nothing is sent until your agent approves it.</p></div></div>
+      <div class="vp"><span class="n">6</span><div><h3>One record per contact, with everything on it</h3><p>Score, reason, appointment, call recording, required documents and follow-up history, in one place.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Live on your first lead source in two weeks.</h2>
+    <div class="track" aria-hidden="true"><i id="trackfill"></i></div>
+    <div class="steps" id="steps">
+      <div class="step"><span class="t">Week 1</span><h3>Connect</h3><p>We hook up your forms, ads, inboxes and calendars.</p></div>
+      <div class="step"><span class="t">Week 2</span><h3>Tune and test</h3><p>We shape the AI script with you and run internal test calls.</p></div>
+      <div class="step"><span class="t">Week 3</span><h3>Go live</h3><p>Website and lead ads first. Measure against last month.</p></div>
+      <div class="step"><span class="t">Week 4</span><h3>Expand</h3><p>All channels on, plus a first review together.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band proof">
+  <div class="wrap pcards">
+    <div><strong class="red">~11 sec</strong><p>In our live test, the after-call workflow took a sample call from recording to summary, CRM update and drafts in about 11 seconds.</p></div>
+    <div><strong>Measured, not promised</strong><p>No borrowed case studies here. We go live on one lead source, then compare your numbers against last month. You decide from there.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">Fair questions</p>
+    <h2>What owners usually ask first.</h2>
+    <div class="faq">
+      <div><h3>What does it cost?</h3><p>$5,000 a month covers setup, maintenance and ongoing tuning. Voice minutes and SMS are billed at cost, so you pay what the carriers charge.</p></div>
+      <div><h3>Won’t an AI call annoy my leads?</h3><p>It calls people who just asked you a question, and it asks about budget, income and location, not a sales pitch. Every call is recorded on the lead record so you can hear exactly what was said.</p></div>
+      <div><h3>My agents won’t adopt another tool.</h3><p>They don’t have to learn much. Booked appointments land on their calendar with a score and a written reason. Drafts wait for their approval.</p></div>
+      <div><h3>What about consent and call recording rules?</h3><p>We build a compliance checklist into setup: consent for automated calls and SMS (such as TCPA in the US), call-recording disclosure and Meta app review. Your counsel signs off before go-live. The AI never invents prices or fees.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow" style="color:#fff">Next step</p>
+      <h2>Would you be opposed to testing it on one lead source for two weeks?</h2>
     </div>
     <div>
-      <p class="sub">Most small B2B businesses still sell on referrals and the owner's calendar. The Pipeline Method installs a weekly sales rhythm, scripts and a tracker your team runs, with new meetings booked inside 30 days.</p>
-      <a class="btn" href="#score">Get my Pipeline Health Score</a><a class="alt" href="#audit">or book a free audit →</a>
-      <p class="fud">10 questions. 2 minutes. Your score instantly.</p>
+      <ul class="checks">
+        <li>Live on your website or lead ads first</li>
+        <li>Compared against last month’s numbers</li>
+        <li>You decide whether to expand after the review</li>
+      </ul>
+      <a class="btn" href="https://wa.me/919611442107?s=p" target="_blank" rel="noopener">Contact now</a>
+      <p class="fud">Opens WhatsApp. No pressure, no obligation.</p>
     </div>
   </div>
-  <div class="fig" id="route" role="img" aria-label="A sales pipeline drawn as a train line with five stations: Target, Open, Meet, Propose, Client. Deals thin out from 40 prospects to 2 clients."></div>
-  <p class="caption">The Pipeline Method, drawn as one week of a small B2B pipeline. Example numbers.</p>
-</div></header>
+</section>
 
-<section class="band proof"><div class="wrap">
-  <div class="stats">
-    <div><strong>2 days</strong>Live, hands-on workshop</div>
-    <div><strong>12</strong>People max per room</div>
-    <div><strong>14</strong>Ready-to-use tools in the kit</div>
-    <div><strong>30 days</strong>Of check-ins after the room</div>
+<footer class="band" style="padding-block:32px">
+  <div class="wrap">
+    <a class="logo" href="/">Pipeline <b>&amp;</b> Co.</a>
+    <span class="small">David · Pipeline &amp; Co. · <a href="https://wa.me/919611442107?s=p" target="_blank" rel="noopener">WhatsApp</a></span>
   </div>
-</div></section>
-
-<section class="band"><div class="wrap split">
-  <div class="sticky">
-    <h2>Your team is not bad at sales. You just never had a system.</h2>
-  </div>
-  <div class="pas">
-    <p><strong>Dear business owner,</strong></p>
-    <ul class="checks">
-      <li>Do most new clients still come from referrals and your own network?</li>
-      <li>Are your best months followed by your worst ones?</li>
-      <li>Have you hired a salesperson who never quite worked out?</li>
-    </ul>
-    <p>You built a business clients trust. But sales still lives in a few people's heads.</p>
-    <p>So when the team gets busy delivering, the pipeline goes quiet.</p>
-    <ul class="checks">
-      <li>Leads arrive by luck, never from a plan</li>
-      <li>Follow-ups slip because nobody owns them</li>
-      <li>New hires get "watch me" instead of a playbook</li>
-      <li>Nobody can say what next month will bring in</li>
-    </ul>
-    <p>Every quarter like this costs you deals you never even saw.</p>
-    <p>You do NOT need a sales VP. You do NOT need an expensive CRM.</p>
-    <p>You need a <strong>simple, written system</strong> your team runs every week, WITHOUT the owner in every call.</p>
-    <p>Start by finding out where yours leaks.</p>
-  </div>
-</div></section>
-
-<section class="band" id="score" style="background:var(--soft)"><div class="wrap">
-  <h2>What's your Pipeline Health Score?</h2>
-  <p style="margin-top:14px;font-size:17px">10 quick questions across the five stations every B2B deal passes. Answer honestly. You get your score out of 100 straight away, and your station-by-station breakdown with the first fix for each.</p>
-  <div class="quiz">
-    <div>
-      <div class="qbar" aria-hidden="true"><span id="qbN">0 of 10 answered</span><span id="qbS">Score: 0</span></div>
-      <div class="qs" id="qs"></div>
-    </div>
-    <aside class="panel" aria-live="polite">
-      <div class="big"><span id="sc">0</span><small> / 100</small></div>
-      <div class="meter"><i id="mt"></i></div>
-      <p id="prog" style="margin:0">0 of 10 answered</p>
-      <div id="res" hidden>
-        <div class="band-t" id="bt"></div>
-        <p id="bd"></p>
-        <form id="gate" novalidate>
-          <p style="margin:0;color:#fff;font-weight:600">Get your full breakdown and first fixes</p>
-          <div><label for="gn">Your name</label><input id="gn" autocomplete="name" required></div>
-          <div><label for="ge">Work email</label><input id="ge" type="email" autocomplete="email" required></div>
-          <div><label for="gc">Company</label><input id="gc" autocomplete="organization" required></div>
-          <div><label for="gt">Team size</label><select id="gt"><option>1 to 10</option><option>11 to 50</option><option>51 to 200</option><option>200+</option></select></div>
-          <input class="hp" id="gh" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn" type="submit">Show my breakdown</button>
-          <p class="fud" style="margin:0;color:#bdbdbd">We also email it to you. No spam.</p>
-        </form>
-        <p class="ok" id="gok" hidden></p>
-        <div class="stn" id="stn" hidden></div>
-      </div>
-    </aside>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Built for B2B businesses with 5 to 200 people</h2>
-  <div class="who">
-    <div><h3>Agencies and consultancies</h3><p class="sz">5 to 50 people</p><p>Feast or famine. Selling stops the moment delivery gets busy.</p></div>
-    <div><h3>B2B software and SaaS</h3><p class="sz">10 to 100 people</p><p>Demos get booked, then deals stall with no clear stages or next steps.</p></div>
-    <div><h3>Manufacturers and distributors</h3><p class="sz">20 to 200 people</p><p>Reps sell on relationships, and nothing about how they win is written down.</p></div>
-    <div><h3>Professional and IT services</h3><p class="sz">5 to 100 people</p><p>Referrals slow down, and nobody on the team knows how to prospect.</p></div>
-  </div>
-</div></section>
-
-<section class="band" style="background:var(--soft)"><div class="wrap">
-  <h2>What changes when sales stops living in a few heads</h2>
-  <div class="vps">
-    <div class="vp"><span class="n">1</span><div><h3>Leave with a working pipeline you built in the room, not a binder of theory</h3><p>Day one ends with your real target list and first outreach written. We do the setup with you, so you do not have to figure it out alone.</p></div></div>
-    <div class="vp"><span class="n">2</span><div><h3>Hand off prospecting with scripts your team can run on Monday</h3><p>Outreach, call and follow-up scripts written in your words, for your buyer. Anyone on your team can pick them up.</p></div></div>
-    <div class="vp"><span class="n">3</span><div><h3>Know next month's revenue with one weekly tracker and a 30 minute rhythm</h3><p>A single sheet and one standing meeting. You see every deal, its stage and its next step, without chasing anyone.</p></div></div>
-    <div class="vp"><span class="n">4</span><div><h3>Bring the people who will run it, so the system outlives the workshop</h3><p>Small rooms only. Owners and their sales leads build it together, while other B2B teams pressure-test the plan.</p></div></div>
-  </div>
-</div></section>
-
-<section class="band" id="how"><div class="wrap">
-  <h2>Three simple steps to a pipeline that runs every week</h2>
-  <div class="steps">
-    <div class="step"><span class="t">Step 1 · 30 minutes</span><h3>Free pipeline audit</h3><p>We map where your deals come from and where they stall. You get the notes either way.</p></div>
-    <div class="step"><span class="t">Step 2 · 2 days</span><h3>Pipeline Sprint workshop</h3><p>Build your target list, scripts, tracker and weekly rhythm in the room, with the full toolkit.</p></div>
-    <div class="step"><span class="t">Step 3 · 30 days</span><h3>Run it with check-ins</h3><p>Weekly check-ins while your team runs the system. We fix what breaks before it stalls.</p></div>
-  </div>
-</div></section>
-
-<section class="band" id="kit" style="background:var(--soft)"><div class="wrap">
-  <h2>The 14 tools you take home</h2>
-  <ol class="kit">
-    <li><strong>Ideal customer worksheet</strong>Who buys, why, and who to ignore</li>
-    <li><strong>Target list template</strong>Your first 100 accounts, ranked</li>
-    <li><strong>LinkedIn outreach scripts</strong>Connection and first message</li>
-    <li><strong>Cold email templates</strong>A 3 touch sequence in your words</li>
-    <li><strong>Call opener script</strong>The first 30 seconds, handled</li>
-    <li><strong>Discovery call guide</strong>Questions that qualify fast</li>
-    <li><strong>Objection handling sheet</strong>Answers to the top 8 pushbacks</li>
-    <li><strong>Proposal template</strong>One page, sent within 24 hours</li>
-    <li><strong>Follow-up cadence</strong>Who to chase, when and how</li>
-    <li><strong>Pipeline tracker</strong>One sheet, every deal, every stage</li>
-    <li><strong>Monday meeting agenda</strong>30 minutes, 3 questions</li>
-    <li><strong>Deal review checklist</strong>Spot stuck deals early</li>
-    <li><strong>Referral ask script</strong>Turn every client into the next lead</li>
-    <li><strong>New hire sales playbook</strong>Hand it all to your next rep</li>
-  </ol>
-</div></section>
-
-<section class="band" id="faq"><div class="wrap">
-  <h2>Fair questions before you book</h2>
-  <div class="faq">
-    <div><h3>"We can't take two days out of the business."</h3><p>Your team already spends that time on sales, just scattered. Two focused days replace months of guessing.</p></div>
-    <div><h3>"We're not natural salespeople."</h3><p>Good. The method runs on process, not personality, so the whole team can use it.</p></div>
-    <div><h3>"We tried sales training before. Nothing stuck."</h3><p>Most training ends when the room does. You leave with your own tools built, and 30 days of check-ins to make them stick.</p></div>
-    <div><h3>"Do we need a CRM?"</h3><p>No. The tracker works in a spreadsheet. If you already use a CRM, we set the system up inside it.</p></div>
-    <div><h3>"What happens on the free audit?"</h3><p>A 30 minute call about your current pipeline. You leave with written notes, whether you join or not.</p></div>
-    <div><h3>"Who from our team should come?"</h3><p>The owner plus whoever will run sales day to day. Up to three people per company.</p></div>
-  </div>
-</div></section>
-
-<section class="band final" id="audit"><div class="wrap split">
-  <div>
-    <h2>Get your free pipeline audit</h2>
-    <ul class="checks" style="margin-top:24px">
-      <li>See exactly where your deals stall today</li>
-      <li>Get the first three fixes, written down</li>
-      <li>Find out if the Pipeline Sprint fits your business, with zero pressure</li>
-    </ul>
-    <p>We reply within 24 hours to book your call.</p>
-  </div>
-  <form id="f" novalidate>
-    <div><label for="nm">Your name</label><input id="nm" autocomplete="name" required></div>
-    <div><label for="em">Work email</label><input id="em" type="email" autocomplete="email" required></div>
-    <div><label for="co">Company</label><input id="co" autocomplete="organization" required></div>
-    <div><label for="pain">Biggest sales headache</label><select id="pain"><option>New clients only come from referrals</option><option>Leads are unpredictable month to month</option><option>Our sales hire is not working out</option><option>Follow-ups keep slipping</option><option>The owner closes every deal</option></select></div>
-    <input class="hp" id="fh" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn" type="submit">Book my free audit</button>
-    <p class="fud" style="margin:0">We only use your details to book your call. No spam. No pressure.</p>
-    <p class="ok" id="ok" hidden></p>
-  </form>
-</div></section>
-
-<footer class="band"><div class="wrap">
-  <div><a class="logo" href="#top">Pipeline <b>&amp;</b> Co.</a><p style="margin-top:10px;color:var(--grey)">Sales workshops and tools for B2B small businesses.</p></div>
-  <ul><li><strong>Workshops</strong></li><li><a href="#how">Pipeline Sprint</a></li><li><a href="#score">Pipeline Health Score</a></li><li><a href="#audit">Free pipeline audit</a></li></ul>
-  <ul><li><strong>Contact</strong></li><li>hello@pipeline-co.in</li></ul>
-  <ul><li><strong>Follow</strong></li><li>LinkedIn: Pipeline &amp; Co.</li><li>Instagram: @pipelineandco</li></ul>
-  <p class="small">© 2026 Pipeline &amp; Co. · Privacy · Terms.</p>
-</div></footer>
+</footer>
 
 <script>
-{
-const EP='https://formsubmit.co/ajax/hello@pipeline-co.in';
-const $=id=>document.getElementById(id);
-const okEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
-const send=async d=>{try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_template:'table',...d})});const j=await r.json();return r.ok&&String(j.success)==='true'}catch(e){return false}};
-
-/* hero route */
-const st=[["Target",40],["Open",18],["Meet",9],["Propose",4],["Client",2]];
-const s=$('route');
-const draw=()=>{
-  const W=s.clientWidth,H=s.clientHeight,m=Math.max(28,W*.04),y=H*.42,narrow=W<560;
-  const xs=st.map((_,i)=>m+i*(W-2*m)/(st.length-1));
-  const stations=st.map(([l,n],i)=>`<circle cx="${xs[i]}" cy="${y}" r="${narrow?9:13}" fill="var(--bg)" stroke="var(--red)" stroke-width="${narrow?4:6}"/>
-    <text x="${xs[i]}" y="${y+(narrow?34:44)}" text-anchor="middle" font-size="${narrow?13:16}" font-weight="700" fill="var(--ink)">${l}</text>
-    <text x="${xs[i]}" y="${y+(narrow?52:68)}" text-anchor="middle" font-size="${narrow?20:30}" font-weight="800" font-stretch="125%" fill="${i==4?'var(--red)':'var(--ink)'}">${n}</text>`).join('');
-  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
-    <style>text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Archivo,sans-serif}</style>
-    <line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--ink)" stroke-width="${narrow?8:12}"/>
-    ${stations}
-    <circle class="tok" r="${narrow?5:7}" fill="var(--red)"><animateMotion dur="7s" repeatCount="indefinite" path="M${m},${y} L${W-m},${y}"/></circle>
-  </svg>`;
-};
-const ro=new ResizeObserver(draw);ro.observe(s);
-
-/* Pipeline Health Score quiz */
-const Q=[
- ["Target","We have a written description of our ideal customer."],
- ["Target","We keep a ranked list of target accounts we are working through."],
- ["Open","Our outreach uses scripts or templates anyone on the team can use."],
- ["Open","Someone other than the owner books new sales meetings."],
- ["Meet","Sales calls follow a shared guide of qualifying questions."],
- ["Meet","Every deal is tracked in one place with a stage and a next step."],
- ["Propose","Proposals go out within 48 hours and are followed up on a set schedule."],
- ["Propose","We know what share of first meetings turn into clients."],
- ["Client","We review the pipeline as a team every week and can forecast next month."],
- ["Client","We ask every new client for a referral."]
-];
-const FIX={
- Target:"Write your ideal customer on one page, then build a ranked list of your first 100 accounts.",
- Open:"Give the team three scripted openers (LinkedIn, email, phone) so outreach never depends on one person.",
- Meet:"Use a 10 question discovery guide and log every meeting with a next step and a date.",
- Propose:"Send a one page proposal within 24 hours, follow up on a fixed cadence, and track your close rate.",
- Client:"Run a 30 minute Monday pipeline review and ask every new client who else you should help."
-};
-const BANDS=[[70,"Your pipeline runs.","You have a real system. The gains now are in conversion and forecasting."],[40,"Your pipeline is in pieces.","Some stations work, but deals leak between them. A few fixes will move this fast."],[0,"You are the pipeline.","Sales runs on a few people and referrals. The good news: this score moves fastest."]];
-const PTS={Yes:10,Partly:5,No:0};
-$('qs').innerHTML=Q.map(([stn,q],i)=>`<fieldset><legend><span class="qn">${i+1}</span><span class="qt">${q}</span></legend><div class="opts">${Object.keys(PTS).map(o=>`<label><input type="radio" name="q${i}" value="${o}"><span>${o}</span></label>`).join('')}</div></fieldset>`).join('');
-const ans=()=>Q.map((_,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);return c?c.value:null});
-const stationScores=a=>["Target","Open","Meet","Propose","Client"].map(n=>[n,Q.reduce((t,[sn],i)=>t+(sn===n&&a[i]?PTS[a[i]]:0),0)]);
-let unlocked=false;
-const update=()=>{
-  const a=ans(),done=a.filter(Boolean).length,score=a.reduce((t,v)=>t+(v?PTS[v]:0),0);
-  $('sc').textContent=score;$('mt').style.width=score+'%';
-  $('prog').textContent=done<10?`${done} of 10 answered`:'All 10 answered';
-  $('qbN').textContent=`${done} of 10 answered`;$('qbS').textContent=`Score: ${score}`;
-  const b=BANDS.find(([min])=>score>=min);
-  $('res').hidden=done<10;$('bt').textContent=b[1];$('bd').textContent=b[2];
-  if(unlocked)renderStations(a);
-  return {a,score,band:b[1]};
-};
-const renderStations=a=>{
-  $('stn').hidden=false;
-  $('stn').innerHTML=stationScores(a).map(([n,v])=>`<div><b>${n}</b><span class="bar"><i style="width:${v*5}%"></i></span><em>${v} / 20</em>${v<20?`<p>${FIX[n]}</p>`:''}</div>`).join('');
-};
-$('qs').addEventListener('change',update);
-$('gate').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const g=$('gate'),msg=$('gok'),nm=$('gn').value.trim(),em=$('ge').value.trim(),co=$('gc').value.trim();
-  msg.hidden=false;
-  if(!nm||!co||!okEmail(em)){msg.textContent='Please add your name, a valid work email and your company.';return}
-  if($('gh').value)return;
-  const {a,score,band}=update(),ss=stationScores(a);
-  const weakest=ss.slice().sort((x,y)=>x[1]-y[1])[0][0];
-  g.querySelector('button').disabled=true;msg.textContent='Sending…';
-  const sent=await send({_subject:`Health Score lead: ${co} (${score}/100)`,name:nm,email:em,company:co,team_size:$('gt').value,score:`${score}/100`,result:band,stations:ss.map(([n,v])=>`${n} ${v}/20`).join(', '),answers:a.map((v,i)=>`${i+1}. ${v}`).join(' | '),
-    _autoresponse:`Hi ${nm},\n\nYour Pipeline Health Score is ${score}/100. ${band}\n\nStation by station:\n${ss.map(([n,v])=>`${n}: ${v}/20`).join('\n')}\n\nYour first fix (${weakest}): ${FIX[weakest]}\n\nWant help fixing it? Reply to this email to book a free 30 minute pipeline audit.\n\nPipeline & Co.\npipeline-co.in`});
-  unlocked=true;g.hidden=true;renderStations(a);
-  msg.textContent=sent?`Thanks, ${nm}. Your breakdown is below, and a copy is on its way to ${em}.`:`Here is your breakdown. We could not email a copy just now, so write to hello@pipeline-co.in if you would like one.`;
-});
-
-/* audit form */
-const f=$('f'),ok=$('ok');
-f.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const nm=$('nm').value.trim(),em=$('em').value.trim(),co=$('co').value.trim();
-  ok.hidden=false;
-  if(!nm||!co||!okEmail(em)){ok.textContent='Please add your name, a valid work email and your company.';return}
-  if($('fh').value)return;
-  const btn=f.querySelector('button');btn.disabled=true;ok.textContent='Sending…';
-  const sent=await send({_subject:`Audit request: ${co}`,name:nm,email:em,company:co,headache:$('pain').value});
-  btn.disabled=false;
-  ok.textContent=sent?`Thanks, ${nm}. We'll reply to ${em} within 24 hours to book your audit.`:'Something went wrong sending your request. Please email hello@pipeline-co.in and we will book you in.';
-  if(sent)f.reset();
-});
-update();
-}
+(function(){
+  var board=document.getElementById('board'),clock=document.getElementById('clock');
+  var sources=['Website','Facebook ad','Instagram ad','Email','WhatsApp'];
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(s){return ((s/60)|0)+':'+String(s%60).padStart(2,'0');}
+  var mins=6*60+2;
+  function tickClock(){var h=(mins/60|0)%24,m=mins%60;clock.textContent=((h+11)%12+1)+':'+String(m).padStart(2,'0')+(h<12?' AM':' PM');}
+  function finish(li,st,score){
+    li.dataset.state='done';
+    if(score>=8){st.textContent='Score '+score+' · Booked + agent alerted';li.classList.add('hot');}
+    else if(score>=5){st.textContent='Score '+score+' · Booked';}
+    else{st.textContent='Score '+score+' · Nurture list';}
+  }
+  function makeRow(done){
+    var li=document.createElement('li'),score=(Math.random()*10|0)+1;
+    var src=document.createElement('span'),t=document.createElement('span'),st=document.createElement('span');
+    src.className='src';t.className='t';st.className='st';
+    src.textContent=sources[Math.random()*sources.length|0];
+    li.append(src,t,st);
+    if(done){t.textContent=fmt(150+(Math.random()*90|0));finish(li,st,score);return li;}
+    var real=0,sim=0;
+    t.textContent='0:00';st.textContent='New inquiry';li.dataset.state='new';
+    var iv=setInterval(function(){
+      if(document.hidden)return;
+      real++;sim+=real<=2?2:25;
+      t.textContent=fmt(sim);
+      if(real<=1){st.textContent='New inquiry';}
+      else if(real<=4){st.textContent='Email + SMS sent';li.dataset.state='sent';}
+      else if(real<=8){st.textContent='AI calling';li.dataset.state='calling';}
+      else{clearInterval(iv);finish(li,st,score);}
+      if(!li.isConnected)clearInterval(iv);
+    },1000);
+    return li;
+  }
+  var adds=0;
+  function add(){if(++adds%4===0){mins++;tickClock();}board.prepend(makeRow(false));while(board.children.length>4)board.lastChild.remove();}
+  tickClock();
+  // How it works: step through the four weeks
+  (function(){
+    var wrap=document.getElementById('steps'),fill=document.getElementById('trackfill');
+    var steps=wrap.querySelectorAll('.step'),k=-1,timer=null;
+    wrap.classList.add('live');
+    function show(n){for(var x=0;x<steps.length;x++)steps[x].classList.toggle('on',x===n);fill.style.width=((n+1)/steps.length*100)+'%';}
+    if(reduced){show(steps.length-1);for(var y=0;y<steps.length;y++)steps[y].classList.remove('on');return;}
+    function next(){k=(k+1)%steps.length;show(k);}
+    new IntersectionObserver(function(e){
+      if(e[0].isIntersecting&&!timer){next();timer=setInterval(next,1800);}
+      else if(!e[0].isIntersecting&&timer){clearInterval(timer);timer=null;}
+    },{threshold:.4}).observe(wrap);
+  })();
+  if(reduced){for(var i=0;i<4;i++)board.append(makeRow(true));return;}
+  for(var j=0;j<3;j++)board.append(makeRow(true));
+  add();
+  var iv=setInterval(add,3200);
+  document.addEventListener('visibilitychange',function(){
+    clearInterval(iv);if(!document.hidden)iv=setInterval(add,3200);
+  });
+})();
 </script>
-
 </body>
 </html>
