@@ -16,7 +16,7 @@
 @keyframes mi-squash-r { 0% { width: 20px; margin-left: 0; } 45% { width: 30px; margin-left: -10px; } 100% { width: 20px; margin-left: 0; } }
 
 /* 2. Hold to Confirm: <button data-mi-hold="1200">Hold to delete</button>, listen for "mi:confirm" */
-[data-mi-hold] { position: relative; overflow: hidden; isolation: isolate; }
+[data-mi-hold][data-mi-hold] { position: relative; overflow: hidden; isolation: isolate; }
 [data-mi-hold]::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--mi-accent); opacity: .35; transform: scaleX(var(--mi-p, 0)); transform-origin: left; }
 
 /* 3. Magnetic Button: any [data-mi-magnetic] (micro.js wraps the label in .mi-label) */
@@ -25,7 +25,7 @@
 [data-mi-magnetic].mi-pull, [data-mi-magnetic].mi-pull .mi-label { transition-duration: .12s; transition-timing-function: ease-out; }
 
 /* 4. Tab Pill Glide: container [data-mi-pill]; micro.js adds .mi-pill behind the active item */
-[data-mi-pill] { position: relative; isolation: isolate; }
+[data-mi-pill][data-mi-pill] { position: relative; isolation: isolate; }
 .mi-pill { position: absolute; z-index: -1; left: 0; top: 0; pointer-events: none; background: var(--mi-accent); border-radius: inherit; }
 .mi-pill.mi-line { height: 2px !important; top: auto !important; bottom: 0; border-radius: 2px; }
 
@@ -42,7 +42,7 @@
 .mi-skel.mi-done::after { display: none; }
 
 /* 6. Button to Progress: micro.js MI.progress(btn) */
-.mi-prog { position: relative; overflow: hidden; isolation: isolate; transition: border-radius .35s var(--mi-out), max-height .35s var(--mi-out), color .2s; }
+.mi-prog.mi-prog { position: relative; overflow: hidden; isolation: isolate; box-sizing: border-box; transition: border-radius .35s var(--mi-out), max-height .35s var(--mi-out), color .2s; }
 .mi-prog.mi-bar { color: transparent !important; border-radius: 99px !important; }
 .mi-prog i.mi-fill { position: absolute; inset: 0; z-index: -1; background: var(--mi-ink); opacity: .35; transform: scaleX(0); transform-origin: left; transition: transform var(--mi-ms, .9s) cubic-bezier(.4,0,.2,1); }
 .mi-prog.mi-bar i.mi-fill { transform: scaleX(1); }
