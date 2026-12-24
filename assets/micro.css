@@ -1,0 +1,83 @@
+/* micro.css — Pipeline & Co. micro-interactions (10 high-craft transitions). Pair with micro.js.
+   Theme with --mi-accent (fill colour), --mi-track (empty colour), --mi-ink (text on accent). */
+:root { --mi-accent: #e4002b; --mi-track: rgba(127,127,127,.25); --mi-ink: #fff; --mi-spring: cubic-bezier(.34,1.56,.64,1); --mi-out: cubic-bezier(.22,1,.36,1); }
+
+/* 1. Toggle Squash: <label class="mi-toggle"><input type="checkbox" role="switch"><span></span> Label</label> */
+.mi-toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.mi-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.mi-toggle span { position: relative; width: 46px; height: 26px; border-radius: 99px; background: var(--mi-track); transition: background .25s; flex: none; }
+.mi-toggle span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 99px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .32s var(--mi-out); }
+.mi-toggle input:checked + span { background: var(--mi-accent); }
+.mi-toggle input:checked + span::after { left: 23px; }
+.mi-toggle span.mi-squash::after { animation: mi-squash .32s var(--mi-out); }
+.mi-toggle input:focus-visible + span { outline: 2px solid var(--mi-accent); outline-offset: 2px; }
+@keyframes mi-squash { 0% { width: 20px; } 45% { width: 30px; } 100% { width: 20px; } }
+.mi-toggle input:checked + span.mi-squash::after { animation-name: mi-squash-r; }
+@keyframes mi-squash-r { 0% { width: 20px; margin-left: 0; } 45% { width: 30px; margin-left: -10px; } 100% { width: 20px; margin-left: 0; } }
+
+/* 2. Hold to Confirm: <button data-mi-hold="1200">Hold to delete</button>, listen for "mi:confirm" */
+[data-mi-hold] { position: relative; overflow: hidden; isolation: isolate; }
+[data-mi-hold]::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--mi-accent); opacity: .35; transform: scaleX(var(--mi-p, 0)); transform-origin: left; }
+
+/* 3. Magnetic Button: any [data-mi-magnetic] (micro.js wraps the label in .mi-label) */
+[data-mi-magnetic] { transition: transform .35s var(--mi-spring); will-change: transform; }
+[data-mi-magnetic] .mi-label { display: inline-flex; align-items: center; gap: inherit; transition: transform .35s var(--mi-spring); }
+[data-mi-magnetic].mi-pull, [data-mi-magnetic].mi-pull .mi-label { transition-duration: .12s; transition-timing-function: ease-out; }
+
+/* 4. Tab Pill Glide: container [data-mi-pill]; micro.js adds .mi-pill behind the active item */
+[data-mi-pill] { position: relative; isolation: isolate; }
+.mi-pill { position: absolute; z-index: -1; left: 0; top: 0; pointer-events: none; background: var(--mi-accent); border-radius: inherit; }
+.mi-pill.mi-line { height: 2px !important; top: auto !important; bottom: 0; border-radius: 2px; }
+
+/* 5. Skeleton Handoff: .mi-skel wrapper around an <img>; the shimmer sweeps the picture in */
+.mi-skel { position: relative; overflow: hidden; }
+.mi-skel::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.16) 50%, transparent 70%) 0 0 / 250% 100%; animation: mi-shimmer 1.3s linear infinite; }
+.mi-skel img { -webkit-mask: linear-gradient(100deg, #000 40%, transparent 60%) 100% 0 / 250% 100% no-repeat; mask: linear-gradient(100deg, #000 40%, transparent 60%) 100% 0 / 250% 100% no-repeat; }
+.mi-skel.mi-in::after { animation: mi-shimmer-out .7s var(--mi-out) forwards; }
+.mi-skel.mi-in img { animation: mi-reveal .7s var(--mi-out) forwards; }
+@keyframes mi-shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@keyframes mi-shimmer-out { from { background-position: 100% 0; opacity: 1; } to { background-position: -150% 0; opacity: 0; } }
+@keyframes mi-reveal { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; -webkit-mask-size: 250% 100%; } }
+.mi-skel.mi-done img { -webkit-mask: none; mask: none; }
+.mi-skel.mi-done::after { display: none; }
+
+/* 6. Button to Progress: micro.js MI.progress(btn) */
+.mi-prog { position: relative; overflow: hidden; isolation: isolate; transition: border-radius .35s var(--mi-out), max-height .35s var(--mi-out), color .2s; }
+.mi-prog.mi-bar { color: transparent !important; border-radius: 99px !important; }
+.mi-prog i.mi-fill { position: absolute; inset: 0; z-index: -1; background: var(--mi-ink); opacity: .35; transform: scaleX(0); transform-origin: left; transition: transform var(--mi-ms, .9s) cubic-bezier(.4,0,.2,1); }
+.mi-prog.mi-bar i.mi-fill { transform: scaleX(1); }
+.mi-prog.mi-ok i.mi-fill { opacity: 0; transition: opacity .3s; }
+
+/* 7. Origin-Aware Menu: [data-mi-menu] panel opened by MI.menu(button, panel) */
+[data-mi-menu] { transform-origin: var(--mi-ox, 50%) var(--mi-oy, 0); transition: transform .28s var(--mi-spring), opacity .18s; }
+[data-mi-menu]:not(.mi-open) { transform: scale(.6); opacity: 0; pointer-events: none; visibility: hidden; transition: transform .2s var(--mi-out), opacity .15s, visibility 0s .2s; }
+
+/* 8. Search Expand: <form class="mi-search"><button type="button" aria-label="Search">icon</button><input type="search"></form> */
+.mi-search { position: relative; display: inline-flex; align-items: center; width: 44px; height: 44px; border-radius: 99px; border: 1px solid var(--mi-track); overflow: hidden; transition: width .42s var(--mi-out); }
+.mi-search button { all: unset; cursor: pointer; flex: none; width: 44px; height: 44px; display: grid; place-items: center; transition: transform .42s var(--mi-out); }
+.mi-search input { all: unset; min-width: 0; flex: 1; padding-right: 14px; opacity: 0; transform: translateX(14px); transition: opacity .25s .12s, transform .42s var(--mi-out); }
+.mi-search.mi-open { width: var(--mi-w, 260px); }
+.mi-search.mi-open button { transform: translateX(-2px); }
+.mi-search.mi-open input { opacity: 1; transform: none; }
+
+/* 9. Velocity Tilt: <input type="range" data-mi-tilt> — micro.js adds the swinging value bubble */
+.mi-tilt-wrap { position: relative; display: block; }
+.mi-bubble { position: absolute; bottom: calc(100% + 8px); left: 0; padding: 4px 9px; border-radius: 8px; background: var(--mi-accent); color: var(--mi-ink); font: 600 13px/1.2 system-ui, sans-serif; transform-origin: 50% 130%; translate: -50% 0; pointer-events: none; white-space: nowrap; }
+
+/* 10. Liquid Heart: <button class="mi-heart" aria-pressed="false" aria-label="Save"> (micro.js draws the SVG) */
+.mi-heart { all: unset; cursor: pointer; width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: 99px; }
+.mi-heart svg { width: 26px; height: 26px; overflow: visible; }
+.mi-heart .mi-outline { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.mi-heart .mi-liquid { fill: var(--mi-accent); transform: translateY(26px); }
+.mi-heart[aria-pressed="true"] .mi-liquid { transform: translateY(0); }
+.mi-heart.mi-fill-go .mi-liquid { animation: mi-pour .9s var(--mi-out) forwards; }
+.mi-heart.mi-fill-go .mi-wave { animation: mi-slosh .9s ease-out; }
+.mi-heart.mi-fill-go svg { animation: mi-settle .9s var(--mi-spring); }
+@keyframes mi-pour { 0% { transform: translateY(26px); } 70% { transform: translateY(-1px); } 100% { transform: translateY(0); } }
+@keyframes mi-slosh { 0% { transform: translateX(-8px); } 30% { transform: translateX(6px); } 55% { transform: translateX(-4px); } 80% { transform: translateX(2px); } 100% { transform: translateX(0); } }
+@keyframes mi-settle { 0%, 60% { transform: scale(1); } 75% { transform: scale(1.14); } 100% { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-mi-magnetic], [data-mi-magnetic] .mi-label, .mi-pill, .mi-search, .mi-search *, [data-mi-menu] { transition: none !important; }
+  .mi-skel::after, .mi-skel img, .mi-heart *, .mi-heart svg, .mi-toggle span::after { animation: none !important; -webkit-mask: none !important; mask: none !important; }
+}
